@@ -1,8 +1,6 @@
-interface User {
-  id: number,
-  name: string,
-  email: string,
-}
+import UserList from "@/searchable-list/app/UserList";
+import { User } from "@/types";
+// import { UserList } from "@/app/"
 
 export default async function Page() {
   const response = await fetch("https://jsonplaceholder.typicode.com/users");
@@ -19,11 +17,7 @@ export default async function Page() {
     <div>
       <h1>Users</h1>
 
-      <ul>
-        {users.map((user) => (
-          <li key={user.id}>{user.name}</li>
-        ))}
-      </ul>
+      <UserList users={users}></UserList>
     </div>
   )
 }
