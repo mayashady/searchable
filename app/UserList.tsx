@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { User } from "@/types";
+import Link from "next/link";
 
 export default function UserList({ users }: { users: User[] }) {
   const [query, setQuery] = useState("");
@@ -22,9 +23,11 @@ export default function UserList({ users }: { users: User[] }) {
 					aria-label="Search users"
 				/>
 				<ul>{matches.map(match =>
-					<li key={match.id}>
-						{match.name}
-					</li>
+					<Link key={match.id} href={`users/${match.id}`}>
+						<li>
+							{match.name}
+						</li>
+					</Link>
 				)}</ul>
 			</>
     )

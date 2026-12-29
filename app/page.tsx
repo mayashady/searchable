@@ -1,4 +1,4 @@
-import UserList from "@/searchable-list/app/UserList";
+import UserList from "@/app/UserList";
 import { User } from "@/types";
 // import { UserList } from "@/app/"
 
