@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default async function UserPage({ params }: PageProps<"/users/[id]">) {
 	const { id } = await params;
 	const response = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`);
@@ -16,6 +18,7 @@ export default async function UserPage({ params }: PageProps<"/users/[id]">) {
 			<h1>{userDetails.name}</h1>
 			<p>{userDetails.username}</p>
 			<p>{userDetails.email}</p>
+			<Link href="/">Back to List</Link>
 		</div>
 	)
 }
